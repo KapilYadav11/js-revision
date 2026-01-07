@@ -1,10 +1,44 @@
 //promises  and callback\
 
-function random(){
+const fs = require("fs");
+console.log("-----top of the file-----")
 
+function readFile(resolve){
+    console.log("readFile is called")
+    setTimeout(function(){
+        console.log("callback based setTimeout")
+        resolve();
+
+    }, 3000)
 }
-let p = new Promise(random);
-console.log(p)
+
+function setTimeoutPromisified(filename){
+    console.log("setTimeoutPromisified called");
+    //read the file and return value
+    return new Promise(readFile);
+}
+const p = setTimeoutPromisified();
+
+function callback(){
+    console.log("timer is done ")
+}
+
+p.then(callback)
+console.log("--------end of the file-------")
+//in the above code the promise is used
+
+
+
+
+
+// function random(){
+
+// }
+// let p = new Promise(random);
+// console.log(p)
+
+
+
 
 // function waitFor3s(resolve){
 //     setTimeout(resolve, 3000)
